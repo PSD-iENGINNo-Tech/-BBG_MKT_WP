@@ -384,8 +384,8 @@ const can = k => !!(S.user && S.user.perms && S.user.perms[k]);
 const canEdit = p => !(p && p._tmp) && can('edit') && (can('edit_others') || !S.user.owner || (p && p.Sales_Owner === S.user.owner));
 const DEMO = !API_URL && typeof window.DEMO_DATA !== 'undefined';
 const S = { dashOwner: null, data: null, user: null, token: null, filters: null, sort: { k: 'Company_Name', d: 1 }, alertTab: 'overdue', alertScope: 'mine', ix: {} };
-const STATUSES = ['Sale Blitz', 'Prospected', 'Inspected', 'Follow-Up', 'Negotiation', 'Closed Deal', 'Lost'];
-const CLOSED = ['Lost', 'Closed Deal'];
+const STATUSES = ['Sale Blitz', 'Prospected', 'Inspected', 'Follow-Up', 'Negotiation', 'Closed Deal', 'Lost','Contract'];
+const CLOSED = ['Lost', 'Closed Deal','Contract'];
 const TABLE = { Prospects: ['prospects', 'Company_ID', 'C'], Contacts: ['contacts', 'Contact_ID', 'P'], Financials: ['financials', 'Fin_ID', 'F'], Actions: ['actions', 'Action_ID', 'A'], Activity_Log: ['logs', 'Log_ID', 'L'] };
 const LABEL = {
   Company_ID: 'รหัส', Company_Name: 'ชื่อบริษัท', Pipeline_Status: 'สถานะ', First_Contact_Date: 'ติดต่อครั้งแรก', Sales_Owner: 'Sales Owner', Source: 'Source', Agent: 'Agent', Lost_Reason: 'เหตุผลที่ Lost',
